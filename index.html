@@ -1,54 +1,41 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>焚き火村</title>
   <style>
-    :root{color-scheme:dark;--gold:#f7c873;--ink:#160f21;--panel:#241b35}
-    *{box-sizing:border-box} body{margin:0;font-family:"Yu Gothic",sans-serif;background:linear-gradient(#10182d,#35224a);color:#fff;min-height:100vh}
-    .app{width:min(430px,100%);min-height:100vh;margin:auto;display:grid;place-items:center;padding:24px}.card{width:100%;text-align:center;border:1px solid #ffffff24;border-radius:24px;padding:36px 20px;background:#1d172bea;box-shadow:0 22px 60px #08061180}
-    .logo{font-size:38px;margin:0 0 4px}.sub{color:#c7b9d9;margin:0 0 28px}.fire{width:100px;height:100px;margin:12px auto 24px;display:grid;place-items:center;font-size:70px;filter:drop-shadow(0 10px 16px #ff7b32aa);animation:pulse 1.8s infinite alternate}@keyframes pulse{to{transform:scale(1.07)}}
-    input{width:100%;border:1px solid #ffffff20;border-radius:12px;background:#100d1c;color:#fff;padding:14px;margin:7px 0;font-size:16px}button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:10px;font-size:17px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(135deg,#a978ff,#7650d8);color:#fff}.gold{background:linear-gradient(135deg,#ffd98a,#e89c52);color:#2a1a13}.back{background:#ffffff16;color:#fff}.hidden{display:none}
-    .stars{font-size:32px;color:var(--gold);letter-spacing:6px}.reward{min-height:90px;display:grid;place-items:center;font-size:22px}.tokens{position:absolute;top:18px;right:18px;background:#ffffff16;border-radius:999px;padding:8px 12px}.coins{font-size:18px}.screen{position:relative;width:100%}
+    :root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:"Yu Gothic",sans-serif;background:linear-gradient(#10182d,#35224a);color:#fff;min-height:100vh}.app{width:min(430px,100%);min-height:100vh;margin:auto;display:grid;place-items:center;padding:24px}.card{width:100%;text-align:center;border:1px solid #ffffff24;border-radius:24px;padding:28px 20px;background:#1d172bea;box-shadow:0 22px 60px #08061180}.logo{font-size:38px;margin:0}.sub{color:#c7b9d9}.fire{font-size:70px;margin:12px;filter:drop-shadow(0 10px 16px #ff7b32aa)}input{width:100%;border:1px solid #ffffff20;border-radius:12px;background:#100d1c;color:#fff;padding:14px;margin:7px 0;font-size:16px}button{width:100%;border:0;border-radius:12px;padding:15px;margin-top:10px;font-size:17px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(135deg,#a978ff,#7650d8);color:#fff}.gold{background:linear-gradient(135deg,#ffd98a,#e89c52);color:#2a1a13}.back{background:#ffffff16;color:#fff}.hidden{display:none}.tokens{position:absolute;top:18px;right:18px;background:#ffffff16;border-radius:999px;padding:8px 12px}.screen{position:relative}.stars{font-size:32px;color:#f7c873;letter-spacing:6px}.reward{min-height:90px;display:grid;place-items:center;font-size:22px}.village{position:relative;height:260px;border-radius:16px;overflow:hidden;background:linear-gradient(#93a86e 62%,#58744a 62%)}.village:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:32px 32px}.hut{position:absolute;width:72px;height:54px;border:5px solid #53351f;border-radius:10px 10px 4px 4px;background:#a96d3a}.hut:before{content:"";position:absolute;left:-7px;top:-28px;width:76px;height:28px;transform:rotate(-4deg);background:#64402a;clip-path:polygon(50% 0,100% 100%,0 100%)}.hut1{left:34px;bottom:40px}.hut2{right:38px;bottom:70px}.campfire{position:absolute;left:calc(50% - 20px);bottom:38px;font-size:38px}.resource{position:absolute;border:0;border-radius:999px;width:46px;height:46px;padding:0;background:#0e1a14aa;font-size:24px}.wood{left:24px;bottom:112px}.stone{right:22px;bottom:22px}.stats{display:flex;justify-content:center;gap:8px;margin:10px}.stat{background:#ffffff12;border-radius:10px;padding:8px 10px;font-size:14px}.building{position:absolute;bottom:12px;font-size:14px;width:70px;height:38px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff18;color:#fff;padding:7px 4px;margin:0}.build{left:calc(50% - 35px)}
   </style>
 </head>
-<body>
-  <main class="app">
-    <section class="card" id="title">
-      <div class="screen"><div class="tokens">🔥 <span id="coins">100</span></div></div>
-      <div class="fire">🔥</div><h1 class="logo">焚き火村</h1><p class="sub">その炎を守り、村を育てよう</p>
-      <button class="primary" onclick="show('login')">はじめる</button>
-    </section>
-
-    <section class="card hidden" id="login">
-      <h1>村へ入る</h1><p class="sub">名前とパスワードを入力</p>
-      <input id="name" placeholder="村の名前">
-      <input id="password" type="password" placeholder="パスワード">
-      <button class="primary" onclick="login()">ログイン</button>
-      <button class="back" onclick="show('title')">もどる</button>
-    </section>
-
-    <section class="card hidden" id="home">
-      <div class="screen"><div class="tokens">🔥 <span id="coins2">100</span></div></div>
-      <h1 id="welcome">村へようこそ</h1><p class="sub">毎日の旅に備えよう</p>
-      <button class="gold" onclick="show('gacha')">ガチャを引く</button>
-      <button class="back" onclick="show('title')">タイトルへ</button>
-    </section>
-
-    <section class="card hidden" id="gacha">
-      <h1>焚火ガチャ</h1><p class="sub">コスト：10 炎</p>
-      <div class="reward" id="reward">何が出るかな？</div>
-      <button class="gold" onclick="draw()">ガチャを引く</button>
-      <button class="back" onclick="show('home')">村にもどる</button>
-    </section>
-  </main>
-  <script>
-    const items=['木の村人','石の槍','森の帽子','焚き火の種','勇者の盾','金の斧'];
-    let coins=100;
-    function show(id){document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
-    function login(){const name=document.getElementById('name').value.trim();if(!name){document.getElementById('name').focus();return}document.getElementById('welcome').textContent=name+'の村';show('home')}
-    function draw(){if(coins<10){document.getElementById('reward').textContent='炎が足りません';return}coins-=10;document.querySelectorAll('#coins,#coins2').forEach(e=>e.textContent=coins);const item=items[Math.floor(Math.random()*items.length)];document.getElementById('reward').innerHTML='<div><div class="stars">★★★</div>'+item+'</div>'}
-  </script>
-</body>
-</html>
+<body><main class="app">
+  <section class="card hidden" id="register">
+    <div class="fire">🔥</div><h1 class="logo">焚き火村</h1><p class="sub">村を作って旅を始めよう</p>
+    <input id="regName" placeholder="村主の名前"><input id="regPassword" type="password" placeholder="パスワード">
+    <button class="primary" onclick="register()">村を登録する</button><button class="back" onclick="show('login')">すでにアカウントを持っている</button>
+  </section>
+  <section class="card hidden" id="login">
+    <h1>ログイン</h1><p class="sub">登録した名前とパスワード</p>
+    <input id="loginName" placeholder="村主の名前"><input id="loginPassword" type="password" placeholder="パスワード">
+    <p id="loginError" class="sub"></p><button class="primary" onclick="login()">ログイン</button><button class="back" onclick="show('register')">新規登録へ</button>
+  </section>
+  <section class="card hidden" id="home">
+    <div class="screen"><div class="tokens">🔥 <span id="coins">100</span></div></div>
+    <h1 id="welcome">村へようこそ</h1>
+    <div class="stats"><div class="stat">木 <span id="woodCount">12</span></div><div class="stat">石 <span id="stoneCount">8</span></div></div>
+    <div class="village"><div class="hut hut1"></div><div class="hut hut2"></div><div class="campfire">🔥</div><button class="resource wood" onclick="collect('wood')" title="木を集める">🪵</button><button class="resource stone" onclick="collect('stone')" title="石を集める">🪨</button><button class="building build" onclick="build()">建物を作る</button></div>
+    <p id="villageMessage" class="sub">資源を集めて村を育てよう</p>
+    <button class="gold" onclick="show('gacha')">ガチャを引く</button><button class="back" onclick="show('register')">アカウント画面</button>
+  </section>
+  <section class="card hidden" id="gacha"><h1>焚火ガチャ</h1><p class="sub">コスト：10 炎</p><div class="reward" id="reward">何が出るかな？</div><button class="gold" onclick="draw()">ガチャを引く</button><button class="back" onclick="show('home')">村にもどる</button></section>
+</main>
+<script>
+const items=['木の村人','石の槍','森の帽子','焚き火の種','勇者の盾','金の斧'];let coins=100,wood=12,stone=8;
+function show(id){document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function register(){const name=regName.value.trim(),password=regPassword.value;if(!name||!password){alert('名前とパスワードを入力してください');return}localStorage.setItem('takibiAccount',JSON.stringify({name,password}));enterVillage(name)}
+function login(){const saved=JSON.parse(localStorage.getItem('takibiAccount')||'null');if(saved&&saved.name===loginName.value.trim()&&saved.password===loginPassword.value){enterVillage(saved.name)}else{loginError.textContent='名前またはパスワードが違います'}}
+function enterVillage(name){welcome.textContent=name+'の村';show('home')}
+function collect(type){if(type==='wood'){wood++;woodCount.textContent=wood;villageMessage.textContent='木を集めた！'}else{stone++;stoneCount.textContent=stone;villageMessage.textContent='石を集めた！'}}
+function build(){if(wood<5||stone<3){villageMessage.textContent='木を5つ、石を3つ使って建物を作れるよ';return}wood-=5;stone-=3;woodCount.textContent=wood;stoneCount.textContent=stone;const village=document.querySelector('.village'),hut=document.createElement('div');hut.className='hut';hut.style.left=(20+Math.random()*260)+'px';hut.style.bottom=(15+Math.random()*70)+'px';village.appendChild(hut);villageMessage.textContent='小さな家を建てた！'}
+function draw(){if(coins<10){reward.textContent='炎が足りません';return}coins-=10;coinsText=document.querySelectorAll('#coins');coinsText.forEach(e=>e.textContent=coins);const item=items[Math.floor(Math.random()*items.length)];reward.innerHTML='<div><div class="stars">★★★</div>'+item+'</div>'}
+show('register');
+</script></body></html>
